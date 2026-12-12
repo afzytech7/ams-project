@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ college.short_name }} | {{ college.name }} - Admissions {{ college.admission_year }}</title>
+<meta name="description" content="Official landing page of {{ college.name }} (AMSCE), Chennai. B.E. & B.Tech programmes, TNEA admissions {{ college.admission_year }} (code {{ college.counselling_code }}), placements, campus and facilities.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1f4b'/><text x='50' y='66' font-size='48' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ══════════ TOP BAR ══════════ -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-badge">● Admissions Open {{ college.admission_year }}</span>
+    <span class="topbar-links">
+      <a href="tel:{{ college.phone.replace(' ','') }}">☎ {{ college.phone }}</a>
+      <a href="mailto:{{ college.email }}">✉ {{ college.email }}</a>
+      <span>TNEA Code: <strong>{{ college.counselling_code }}</strong></span>
+    </span>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="AMS College home">
+      <span class="brand-mark">A</span>
+      <span class="brand-text">
+        <strong>{{ college.short_name }}</strong>
+        <small>{{ college.name }}</small>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#departments">Departments</a>
+      <a href="#placements">Placements</a>
+      <a href="#admission">Admission</a>
+      <a href="#campus">Campus Life</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="#apply">Apply Now</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg" data-parallax="0.25">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=80" alt="AMS College campus building" onerror="this.parentElement.classList.add('no-img')">
+  </div>
+  <div class="hero-blob blob-1" data-parallax="0.6"></div>
+  <div class="hero-blob blob-2" data-parallax="-0.4"></div>
+  <div class="container hero-content">
+    <p class="eyebrow reveal">🏛️ Est. {{ college.established }} &nbsp;·&nbsp; {{ college.affiliation }} &nbsp;·&nbsp; {{ college.approval }}</p>
+    <h1 class="reveal" style="--d:.08s">Engineer Your <span class="grad-text">Future.</span><br>Lead Tomorrow.</h1>
+    <p class="hero-sub reveal" style="--d:.16s">
+      10 industry-ready B.E. &amp; B.Tech programmes in Computer Science, AI, Electronics,
+      Core Engineering and more — with NBA-accredited departments, modern labs and
+      placement training from your very first year.
+    </p>
+    <div class="hero-actions reveal" style="--d:.24s">
+      <a class="btn btn-primary btn-lg" href="#apply">Apply for Admission ↗</a>
+      <a class="btn btn-ghost btn-lg" href="#departments">Explore Departments</a>
+    </div>
+    <div class="hero-stats reveal" style="--d:.32s">
+      <div><strong><span data-count="25">0</span>+</strong><span>Years of Excellence</span></div>
+      <div><strong><span data-count="10">0</span></strong><span>UG Programmes</span></div>
+      <div><strong><span data-count="1200">0</span>+</strong><span>Students on Campus</span></div>
+      <div><strong><span data-count="239">0</span></strong><span>Students Placed (2024-25)</span></div>
+    </div>
+  </div>
+  <div class="hero-card card-a reveal" style="--d:.4s">
+    <span class="hero-card-icon">🎯</span>
+    <div><strong>TNEA Counselling Code</strong><span>{{ college.counselling_code }} — choose AMS during choice filling</span></div>
+  </div>
+  <div class="hero-card card-b reveal" style="--d:.5s">
+    <span class="hero-card-icon">💼</span>
+    <div><strong>Placement Training</strong><span>Aptitude · Coding · Mock interviews from Year 1</span></div>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ══════════ RECRUITER MARQUEE ══════════ -->
+<div class="marquee-wrap" aria-label="Our recruiters">
+  <p>Our students are recruited by</p>
+  <div class="marquee"><div class="marquee-track">
+    {% for r in recruiters %}<span>{{ r }}</span>{% endfor %}
+    {% for r in recruiters %}<span>{{ r }}</span>{% endfor %}
+  </div></div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section" id="about">
+  <div class="container split">
+    <div class="split-media reveal-left">
+      <img class="main-img" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="Students collaborating on campus" loading="lazy">
+      <img class="sub-img" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="Graduation day" loading="lazy">
+      <div class="exp-badge"><strong>{{ 2026 - college.established }}+</strong><span>Years of<br>Excellence</span></div>
+    </div>
+    <div class="split-text">
+      <p class="eyebrow dark reveal">About AMS</p>
+      <h2 class="reveal" style="--d:.05s">A Legacy of Learning, <span class="grad-text">Built in Chennai</span></h2>
+      <p class="reveal" style="--d:.1s">
+        {{ college.name }} was founded in <strong>{{ college.established }}</strong> in {{ college.location.split(',')[1] if ',' in college.location else 'Chennai' }}
+        by the Aalim Muhammed Salegh Trust. Affiliated to <strong>Anna University</strong> and approved by
+        <strong>AICTE</strong>, AMS blends strong fundamentals, hands-on labs and industry exposure so
+        students graduate job-ready — not just exam-ready.
+      </p>
+      <ul class="check-list reveal" style="--d:.15s">
+        <li><strong>NBA-accredited</strong> core programmes (CSE, ECE, EEE, Mechanical)</li>
+        <li>Modern laboratories, central library &amp; Wi-Fi enabled campus</li>
+        <li>Industry MoUs, internships, industrial visits &amp; expert talks</li>
+        <li>Active placement cell with training from the first year</li>
+        <li>Hostels, transport, sports, gym &amp; medical facilities on campus</li>
+        <li>Zero-tolerance anti-ragging policy — a safe campus for everyone</li>
+      </ul>
+      <div class="about-chips reveal" style="--d:.2s">
+        <span>🎓 Anna University Affiliated</span><span>✅ AICTE Approved</span>
+        <span>🏅 NBA Accredited</span><span>📍 Avadi, Chennai</span>
+      </div>
+      <a class="btn btn-outline reveal" style="--d:.25s" href="#apply">Talk to Admission Team →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STATS BAND ══════════ -->
+<section class="stats-band">
+  <div class="container stats-grid">
+    <div class="stat reveal"><strong><span data-count="25">0</span>+</strong><span>Years Legacy</span></div>
+    <div class="stat reveal" style="--d:.08s"><strong><span data-count="630">0</span>+</strong><span>Annual Intake</span></div>
+    <div class="stat reveal" style="--d:.16s"><strong><span data-count="100">0</span>+</strong><span>Faculty Members</span></div>
+    <div class="stat reveal" style="--d:.24s"><strong><span data-count="37">0</span>+</strong><span>Recruiting Companies</span></div>
+    <div class="stat reveal" style="--d:.32s"><strong><span data-count="98">0</span>%</strong><span>Placement Rate*</span></div>
+  </div>
+  <p class="stats-note container">*Placement figures as reported for recent graduating batches. Confirm detailed reports with the placement office.</p>
+</section>
+
+<!-- ══════════ DEPARTMENTS ══════════ -->
+<section class="section alt" id="departments">
+  <div class="container">
+    <p class="eyebrow dark center reveal">Academic Programmes</p>
+    <h2 class="center reveal" style="--d:.05s">Choose Your <span class="grad-text">Department</span></h2>
+    <p class="section-sub center reveal" style="--d:.1s">All programmes are 4-year full-time B.E. / B.Tech degrees. Tap <em>Apply</em> on any course to enquire.</p>
+
+    <div class="filters reveal" role="tablist" aria-label="Filter departments">
+      <button class="filter-btn active" data-filter="all">All Departments</button>
+      <button class="filter-btn" data-filter="cs">Computer Science &amp; IT</button>
+      <button class="filter-btn" data-filter="core">Core Engineering</button>
+      <button class="filter-btn" data-filter="emerging">AI &amp; Emerging Tech</button>
+    </div>
+
+    <div class="dept-grid" id="deptGrid">
+      {% for d in departments %}
+      <article class="dept-card reveal" data-category="{{ d.category }}" style="--d:{{ loop.index0 * 0.06 }}s">
+        <div class="dept-top">
+          <span class="dept-icon">{{ d.icon }}</span>
+          <span class="dept-code">{{ d.code }}</span>
+        </div>
+        <h3>{{ d.degree }} {{ d.name }}</h3>
+        <p>{{ d.blurb }}</p>
+        <div class="dept-meta">
+          <span>🕓 {{ d.duration }}</span><span>💺 {{ d.seats }} seats</span>
+        </div>
+        <p class="dept-careers"><strong>Careers:</strong> {{ d.careers }}</p>
+        <button class="btn btn-outline btn-sm apply-dept" data-dept="{{ d.code }}">Apply for {{ d.code }} →</button>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="hint center reveal">Seat intake is indicative as per approval records — please confirm current intake with the admission office.</p>
+  </div>
+</section>
+
+<!-- ══════════ WHY AMS ══════════ -->
+<section class="section" id="why">
+  <div class="container">
+    <p class="eyebrow dark center reveal">Why AMS?</p>
+    <h2 class="center reveal" style="--d:.05s">Everything You Need to <span class="grad-text">Succeed</span></h2>
+    <div class="feature-grid">
+      {% set feats = [
+        ("🔬","Modern Laboratories","Dedicated labs for CSE, ECE, EEE, Mechanical & Civil with current industry tools and licensed software."),
+        ("📚","Central Library","A well-stocked library with textbooks, journals, digital resources and quiet study spaces."),
+        ("💼","Placement Cell","Dedicated training & placement cell - aptitude, coding bootcamps, mock interviews and campus drives."),
+        ("🏠","Hostels & Transport","Separate boys' & girls' hostels and bus routes across Chennai & Thiruvallur."),
+        ("🏏","Sports & Wellness","Sports complex, gym and medical centre to keep you active and healthy."),
+        ("🤝","Industry Connect","MoUs, internships, industrial visits and guest lectures from working engineers."),
+        ("🎓","Scholarships","Govt community, first-generation and merit scholarships as per TN norms."),
+        ("🛡️","Safe Campus","Anti-ragging committee, CCTV-enabled campus and a strict zero-tolerance policy."),
+      ] %}
+      {% for icon, title, text in feats %}
+      <div class="feature-card reveal" style="--d:{{ loop.index0 * 0.06 }}s">
+        <span class="feature-icon">{{ icon }}</span><h3>{{ title }}</h3><p>{{ text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PLACEMENTS ══════════ -->
+<section class="section dark-section" id="placements">
+  <div class="container split">
+    <div class="split-text light">
+      <p class="eyebrow reveal">Placements</p>
+      <h2 class="reveal" style="--d:.05s">From Campus to <span class="grad-text">Career</span></h2>
+      <p class="reveal" style="--d:.1s">Our placement ecosystem blends technical mastery with communication and interview readiness, partnering with top-tier IT and core engineering recruiters.</p>
+      <div class="skill-bars reveal" style="--d:.15s">
+        <div class="skill"><span>Technical &amp; Coding</span><div class="bar"><i data-w="90"></i></div><b>90%</b></div>
+        <div class="skill"><span>Aptitude &amp; Reasoning</span><div class="bar"><i data-w="84"></i></div><b>84%</b></div>
+        <div class="skill"><span>Communication</span><div class="bar"><i data-w="80"></i></div><b>80%</b></div>
+        <div class="skill"><span>Interview Readiness</span><div class="bar"><i data-w="86"></i></div><b>86%</b></div>
+      </div>
+      <p class="reveal" style="--d:.2s"><strong>Training roadmap:</strong> Foundations in Year 1 → aptitude &amp; programming in Year 2 → mock interviews &amp; company-specific training in Year 3 → campus drives in Year 4.</p>
+    </div>
+    <div class="placement-visual reveal-right">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80" alt="Student receiving a job offer" loading="lazy">
+      <div class="place-float">
+        <strong>239</strong><span>students placed<br>in 2024-25</span>
+      </div>
+      <div class="place-float small">
+        <strong><span data-count="37">0</span>+</strong><span>hiring partners</span>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="recruiter-chip-row reveal">
+      {% for r in recruiters %}<span>{{ r }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ADMISSION ══════════ -->
+<section class="section alt" id="admission">
+  <div class="container">
+    <p class="eyebrow dark center reveal">Admissions {{ college.admission_year }}</p>
+    <h2 class="center reveal" style="--d:.05s">Your Admission <span class="grad-text">Roadmap</span></h2>
+    <p class="section-sub center reveal" style="--d:.1s">Admission to AMS is through <strong>TNEA</strong> (Tamil Nadu Engineering Admissions) counselling. Use code <strong>{{ college.counselling_code }}</strong> when choice-filling.</p>
+
+    <div class="steps">
+      {% set steps = [
+        ("01","Register for TNEA","Apply online on the official TNEA portal and pay the registration fee."),
+        ("02","Choice Filling","Select AMS College of Engineering — counselling code "+college.counselling_code+" — and your preferred branches."),
+        ("03","Document Verification","Attend verification at a TNEA facilitation centre with originals + copies."),
+        ("04","Seat Allotment","Seats are allotted based on your HSC cut-off, category and choices filled."),
+        ("05","Confirm at AMS","Report to the college, pay fees and confirm your admission. Welcome aboard!"),
+      ] %}
+      {% for n, t, d in steps %}
+      <div class="step reveal" style="--d:{{ loop.index0 * 0.09 }}s"><span class="step-num">{{ n }}</span><h3>{{ t }}</h3><p>{{ d }}</p></div>
+      {% endfor %}
+    </div>
+
+    <div class="split admission-tables">
+      <div class="table-card reveal-left">
+        <h3>🎓 Eligibility (HSC Academic)</h3>
+        <table>
+          <thead><tr><th>Community</th><th>Min. avg. in Physics + Chemistry + Maths</th></tr></thead>
+          <tbody>
+            <tr><td>OC</td><td>45%</td></tr>
+            <tr><td>BC / BCM</td><td>40%</td></tr>
+            <tr><td>MBC / DNC</td><td>40%</td></tr>
+            <tr><td>SC / SCA / ST</td><td>40%</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">HSC Vocational &amp; lateral-entry (diploma) candidates are eligible as per TN govt norms.</p>
+      </div>
+      <div class="table-card reveal-right">
+        <h3>📄 Documents Checklist</h3>
+        <ul class="check-list">
+          <li>Class 10 &amp; 12 marksheets</li>
+          <li>Transfer Certificate (TC)</li>
+          <li>Community / Caste Certificate</li>
+          <li>TNEA allotment order &amp; counselling call letter</li>
+          <li>Passport-size photographs (6)</li>
+          <li>Aadhaar &amp; PAN copies; first-generation certificate if applicable</li>
+        </ul>
+        <div class="fee-box">
+          <h4>Indicative Tuition / Year*</h4>
+          <p><span>Government Quota</span><strong>₹50,000 – 55,000</strong></p>
+          <p><span>Management Quota</span><strong>₹85,000 – 87,000</strong></p>
+          <small>*As per TN Fee Fixation norms, varies by programme. Hostel/mess/transport extra. Confirm at admission.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CAMPUS LIFE ══════════ -->
+<section class="section" id="campus">
+  <div class="container">
+    <p class="eyebrow dark center reveal">Campus Life</p>
+    <h2 class="center reveal" style="--d:.05s">Life at <span class="grad-text">AMS</span></h2>
+    <div class="gallery">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80" alt="Central library" loading="lazy"><figcaption>📚 Central Library</figcaption></figure>
+      <figure class="reveal" style="--d:.07s"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" alt="Electronics laboratory" loading="lazy"><figcaption>🔌 Electronics Labs</figcaption></figure>
+      <figure class="reveal" style="--d:.14s"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80" alt="Science laboratory" loading="lazy"><figcaption>🧪 Science Labs</figcaption></figure>
+      <figure class="reveal" style="--d:.21s"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Students working together" loading="lazy"><figcaption>🤝 Clubs &amp; Teams</figcaption></figure>
+      <figure class="reveal" style="--d:.28s"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80" alt="Sports" loading="lazy"><figcaption>🏏 Sports &amp; Games</figcaption></figure>
+      <figure class="reveal" style="--d:.35s"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80" alt="College building" loading="lazy"><figcaption>🏛️ Campus Blocks</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="section alt">
+  <div class="container">
+    <p class="eyebrow dark center reveal">Student Voices</p>
+    <h2 class="center reveal" style="--d:.05s">Loved by <span class="grad-text">AMSians</span></h2>
+    <div class="testimonial-shell reveal" style="--d:.1s">
+      <div class="testimonial-track" id="testimonialTrack">
+        <blockquote><p>“The coding practice and mock interviews from second year gave me the confidence to crack my dream IT job. Faculty genuinely mentor you here.”</p><footer>— Priya S., CSE '24 · Software Engineer</footer></blockquote>
+        <blockquote><p>“As a core-branch student, the workshop training and industrial visits made concepts click. I was placed through a core manufacturing drive.”</p><footer>— Karthik R., Mechanical '23 · Design Engineer</footer></blockquote>
+        <blockquote><p>“Hostel life, the library and the transport facility made it easy to focus on studies. The placement cell trained us for every round.”</p><footer>— Aisha M., ECE '24 · QA Engineer</footer></blockquote>
+        <blockquote><p>“Teachers know you by name here. Whether it's a hackathon or a startup idea, AMS encourages you to build and present.”</p><footer>— Deepak V., AI &amp; DS '25 · ML Intern → Analyst</footer></blockquote>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="section" id="faq">
+  <div class="container narrow">
+    <p class="eyebrow dark center reveal">FAQ</p>
+    <h2 class="center reveal" style="--d:.05s">Frequently Asked <span class="grad-text">Questions</span></h2>
+    <div class="faq-list">
+      {% for f in faqs %}
+      <div class="faq-item reveal" style="--d:{{ loop.index0 * 0.05 }}s">
+        <button class="faq-q" aria-expanded="false">{{ f.q }}<span>+</span></button>
+        <div class="faq-a"><p>{{ f.a }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ APPLY FORM ══════════ -->
+<section class="section apply-section" id="apply">
+  <div class="container split">
+    <div class="split-text light">
+      <p class="eyebrow reveal">Admission Enquiry {{ college.admission_year }}</p>
+      <h2 class="reveal" style="--d:.05s">Start Your Journey <span class="grad-text">Today</span></h2>
+      <p class="reveal" style="--d:.1s">Fill this quick form and our admission team will call you back with course, fee and scholarship details. Prefer to talk? Call <a href="tel:{{ college.phone.replace(' ','') }}"><strong>{{ college.phone }}</strong></a>.</p>
+      <ul class="check-list light reveal" style="--d:.15s">
+        <li>Free counselling on branches &amp; careers</li>
+        <li>Fee &amp; scholarship guidance for your category</li>
+        <li>Help with TNEA registration &amp; choice filling (code {{ college.counselling_code }})</li>
+      </ul>
+      <div class="contact-mini reveal" style="--d:.2s">
+        <span>📍 {{ college.location }}</span>
+        <span>✉ {{ college.email }}</span>
+      </div>
+    </div>
+
+    <form id="admissionForm" class="form-card reveal-right" novalidate>
+      <h3>Admission Enquiry Form</h3>
+      <p class="form-sub">Takes less than a minute · We respond within 1 working day</p>
+      <div class="form-row">
+        <label>Full Name *
+          <input type="text" name="name" required placeholder="e.g. Anitha Kumar" autocomplete="name"></label>
+        <label>Phone Number *
+          <input type="tel" name="phone" required placeholder="10-digit mobile number" autocomplete="tel"></label>
+      </div>
+      <div class="form-row">
+        <label>Email
+          <input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
+        <label>District / State
+          <input type="text" name="district" placeholder="e.g. Chennai, Tamil Nadu"></label>
+      </div>
+      <div class="form-row">
+        <label>Interested Department *
+          <select name="department" required>
+            <option value="">Select a department…</option>
+            {% for d in departments %}<option value="{{ d.code }}">{{ d.degree }} {{ d.name }}</option>{% endfor %}
+            <option value="HELP">Not sure — need counselling</option>
+          </select></label>
+        <label>Quota
+          <select name="quota">
+            <option value="">Select quota</option>
+            <option>Government Quota (TNEA)</option>
+            <option>Management Quota</option>
+            <option>Lateral Entry (Diploma)</option>
+            <option>Not sure</option>
+          </select></label>
+      </div>
+      <label>12th Percentage (optional)
+        <input type="text" name="marks" placeholder="e.g. 86%"></label>
+      <label>Your Message (optional)
+        <textarea name="message" rows="3" placeholder="Anything you'd like us to know?"></textarea></label>
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">Submit Enquiry →</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+      <p class="form-note">By submitting, you agree to be contacted by the AMS admission team about admissions.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand light"><span class="brand-mark">A</span>
+        <span class="brand-text"><strong>{{ college.short_name }}</strong><small>{{ college.name }}</small></span></div>
+      <p>{{ college.location }}</p>
+      <p>☎ {{ college.phone }} · {{ college.phone_2 }}<br>✉ {{ college.email }}</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#about">About AMS</a><a href="#departments">Departments</a>
+      <a href="#admission">Admission Process</a><a href="#placements">Placements</a>
+      <a href="#campus">Campus Life</a>
+    </div>
+    <div>
+      <h4>Admissions</h4>
+      <a href="#apply">Apply Online</a><a href="#faq">FAQs</a>
+      <a href="tel:{{ college.phone.replace(' ','') }}">Call Admission Office</a>
+      <a href="{{ college.website }}" target="_blank" rel="noopener">Official Website ↗</a>
+      <p class="footer-code">TNEA Counselling Code: <strong>{{ college.counselling_code }}</strong></p>
+    </div>
+    <div>
+      <h4>Popular Courses</h4>
+      {% for d in departments[:5] %}<a href="#departments">{{ d.degree }} {{ d.name }}</a>{% endfor %}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 {{ college.name }}. All rights reserved.</span>
+    <span>{{ college.affiliation }} · {{ college.approval }}</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<!-- ══════════ CHATBOT WIDGET ══════════ -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="AMS Assistant chatbot" aria-hidden="true">
+    <div class="chat-head">
+      <span class="chat-avatar">🎓</span>
+      <div><strong>AMS Assistant</strong><small><i class="online-dot"></i> Online · replies instantly</small></div>
+      <button class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg bot">Vanakkam! 👋 I'm the AMS Assistant. Ask me about courses, fees, eligibility, TNEA admission (code 1101), placements, hostel or transport — or tap a quick question below.</div>
+    </div>
+    <div class="chat-quick">
+      <button>🎓 How to apply?</button>
+      <button>💰 What are the fees?</button>
+      <button>📚 List departments</button>
+      <button>💼 Placement training?</button>
+    </div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="chatText" placeholder="Ask about AMS…" autocomplete="off" maxlength="1000" aria-label="Type your question">
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+  </div>
+  <button class="chat-fab" id="chatFab" aria-label="Chat with AMS Assistant" aria-expanded="false">
+    <span class="fab-icon">💬</span><span class="fab-ping"></span>
+    <span class="fab-label">Ask AMS AI</span>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>
